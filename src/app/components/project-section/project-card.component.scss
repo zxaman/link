@@ -71,17 +71,11 @@
   text-transform: uppercase;
 }
 
-.project__flag--sample {
+.project__flag--status {
   left: 0.7rem;
   background: var(--lime);
   color: #17130f;
   box-shadow: 2px 2px 0 rgba(23, 19, 15, 0.35);
-}
-
-.project__flag--year {
-  right: 0.7rem;
-  background: #fffdf6;
-  color: #17130f;
 }
 
 .project__body {
@@ -103,8 +97,9 @@
 
 .project__desc {
   color: var(--ink-soft);
-  font-size: 0.87rem;
-  line-height: 1.55;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
   text-wrap: pretty;
 }
 

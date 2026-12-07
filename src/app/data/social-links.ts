@@ -4,11 +4,12 @@
  * ---------------------------------------------------------------------------
  * To add a platform, append an object to the array below. If `url` is `null`
  * or empty the card renders as a friendly "coming soon" placeholder instead of
- * a dead link. Add `featured: true` to give a card the wide poster slot.
+ * a dead link. Add `featured: true` to give a card the wide poster slot, and
+ * `status` to flag a profile you rarely check (e.g. 'rarely active').
  */
-export type SocialPlatform = 'instagram' | 'linkedin' | 'github' | 'x' | 'email';
+export type SocialPlatform = 'instagram' | 'linkedin' | 'github' | 'discord' | 'x' | 'email';
 
-export type AccentKey = 'orange' | 'blue' | 'lime' | 'pink' | 'ink';
+export type AccentKey = 'orange' | 'blue' | 'violet' | 'lime' | 'pink' | 'ink';
 
 export interface SocialLink {
   id: string;
@@ -27,6 +28,8 @@ export interface SocialLink {
   note?: string;
   /** Tiny label in the card corner. */
   kind: string;
+  /** Optional activity hint rendered as a small chip, e.g. 'rarely active'. */
+  status?: string;
 }
 
 export const EMAIL = 'amankumardk1@gmail.com';
@@ -65,6 +68,16 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     kind: 'Code',
   },
   {
+    id: 'discord',
+    platform: 'discord',
+    label: 'Discord',
+    handle: 'Add me as a friend',
+    description: 'Quick chats, gaming and community stuff. The link opens my profile.',
+    url: 'https://discord.com/users/1072361984344985650',
+    accent: 'violet',
+    kind: 'Chat',
+  },
+  {
     id: 'email',
     platform: 'email',
     label: 'Email',
@@ -78,13 +91,13 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     id: 'x',
     platform: 'x',
     label: 'X',
-    handle: '@_.amankumar909', // TODO: update the handle once the profile is live.
-    description: 'Thoughts in 280 characters. The link lands here soon.',
-    // TODO: paste your X profile URL here, e.g. 'https://x.com/your_handle'
-    // The card automatically switches from "coming soon" to a real link.
-    url: null,
+    handle: '@AMANKUM73320481',
+    description: 'Mostly here to read. I post rarely — Instagram or email will reach me faster.',
+    url: 'https://x.com/AMANKUM73320481',
     accent: 'lime',
     kind: 'Social',
-    note: 'link dropping soon',
+    // Rendered as a chip next to the platform label so visitors know this
+    // profile is not where you live. Drop the line when you start posting.
+    status: 'rarely active',
   },
 ];

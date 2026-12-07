@@ -67,6 +67,11 @@
   --on-accent: var(--paper);
 }
 
+.social-card--violet {
+  --accent: var(--violet);
+  --on-accent: var(--paper);
+}
+
 .social-card--ink {
   --accent: var(--ink);
   --on-accent: var(--paper);
@@ -104,8 +109,28 @@
   transition: color 0.3s var(--ease-out);
 }
 
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .card__number {
   font-variant-numeric: tabular-nums;
+}
+
+.card__status {
+  padding: 0.1rem 0.45rem 0.12rem;
+  border: 1.5px dashed color-mix(in srgb, var(--line) 38%, transparent);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition:
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
 }
 
 .card__soon-flag {
@@ -240,10 +265,12 @@
 }
 
 .social-card:not(.social-card--placeholder):hover .card__top,
+.social-card:not(.social-card--placeholder):hover .card__status,
 .social-card:not(.social-card--placeholder):hover .card__handle,
 .social-card:not(.social-card--placeholder):hover .card__desc,
 .social-card:not(.social-card--placeholder):hover .card__note,
 .social-card:not(.social-card--placeholder):focus-within .card__top,
+.social-card:not(.social-card--placeholder):focus-within .card__status,
 .social-card:not(.social-card--placeholder):focus-within .card__handle,
 .social-card:not(.social-card--placeholder):focus-within .card__desc,
 .social-card:not(.social-card--placeholder):focus-within .card__note {
@@ -253,24 +280,23 @@
 /* -------------------------------- featured -------------------------------- */
 
 .social-card--featured .card__hit {
-  gap: 0.95rem;
-  padding: 1.4rem 1.5rem 1.5rem;
+  gap: 0.9rem;
+  padding: 1.3rem 1.4rem 1.4rem;
 }
 
 .social-card--featured .card__icon {
-  width: 3.7rem;
-  height: 3.7rem;
-  border-radius: 18px;
-  font-size: 1.7rem;
+  width: 3.45rem;
+  height: 3.45rem;
+  border-radius: 17px;
+  font-size: 1.55rem;
 }
 
 .social-card--featured .card__label {
-  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-size: clamp(1.4rem, 1.7vw, 1.6rem);
 }
 
 .social-card--featured .card__desc {
-  max-width: 46ch;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 /* ------------------------------- placeholder ------------------------------ */

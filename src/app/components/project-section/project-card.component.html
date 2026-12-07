@@ -15,12 +15,8 @@
       </div>
     }
 
-    @if (project().isSample) {
-      <span class="project__flag project__flag--sample">sample</span>
-    }
-
-    @if (project().year) {
-      <span class="project__flag project__flag--year">{{ project().year }}</span>
+    @if (project().status) {
+      <span class="project__flag project__flag--status">{{ project().status }}</span>
     }
   </div>
 

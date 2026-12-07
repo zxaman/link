@@ -33,10 +33,10 @@ export interface Decoration {
 
 export const DECORATIONS: readonly Decoration[] = [
   {
-    id: 'coffee',
-    src: 'images/deco-coffee.jpg',
+    id: 'campus',
+    src: 'images/deco-campus.jpg',
     alt: '',
-    caption: 'fuel for the internet',
+    caption: 'campus days',
     rotate: -7,
     width: 196,
     position: { top: '4%', left: '1%' },

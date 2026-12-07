@@ -33,7 +33,7 @@ Everything personal lives in four data files — no component surgery needed.
 | What | File |
 | --- | --- |
 | Name, handle, bio, badge, availability, email, portrait | `src/app/data/profile.ts` |
-| Social cards (Instagram, LinkedIn, GitHub, Email, X) | `src/app/data/social-links.ts` |
+| Social cards (Instagram, LinkedIn, GitHub, Discord, Email, X) | `src/app/data/social-links.ts` |
 | The “Things I’ve built 🚀” cards | `src/app/data/projects.ts` |
 | Floating polaroids, their captions, rotation and position | `src/app/data/decorations.ts` |
 | Colours, type scale, spacing, dark palette | `src/styles.scss` (`:root` tokens) |
@@ -45,30 +45,42 @@ Everything personal lives in four data files — no component surgery needed.
   id: 'x',
   platform: 'x',
   label: 'X',
-  handle: '@your_handle',
-  description: 'Thoughts in 280 characters.',
-  url: 'https://x.com/your_handle', // ← paste it and the card goes live
+  handle: '@AMANKUM73320481',
+  description: 'Mostly here to read. I post rarely.',
+  url: 'https://x.com/AMANKUM73320481', // ← paste it and the card goes live
   accent: 'lime',
   kind: 'Social',
+  status: 'rarely active', // optional chip beside the label
 }
 ```
 
-- `url: null` (or an empty string) renders a dashed **“coming soon”** card instead
-  of a dead link — that is how X ships today.
-- `featured: true` gives a card the wide slot in the poster grid.
+- `status: 'rarely active'` adds a small chip next to the platform label — used on
+  the X card, where visitors are nudged towards Instagram or email instead.
+- `url: null` (or an empty string) still renders a dashed **“coming soon”** card
+  instead of a dead link, for any platform you add before it exists.
+- `featured: true` gives a card the larger feature treatment (bigger icon, label and padding).
 - Email cards get an extra **copy address** button automatically.
 - External links always open in a new tab with `rel="noopener noreferrer"`;
   email uses `mailto:`.
 
 ### Projects
 
-The three entries are sample data, flagged with `isSample: true` so each card
-shows a small **sample** sticker (and the section carries a “Sample data — edit
-`src/app/data/projects.ts`” note). Replace them with real work and drop the flag.
+Four real projects, each linking to its repository:
+
+| Project | Repository |
+| --- | --- |
+| RepoLens | `github.com/zxaman/RepoLens` |
+| Dead End | `github.com/zxaman/angular-based-game` |
+| Image → 3D Studio | `github.com/zxaman/3d-model` |
+| AutoCall & AutoMail | `github.com/zxaman/automail-autocaller` |
+
+Taglines are intentionally **20 characters or fewer** so they read as poster
+captions beside the thumbnail. AutoCall & AutoMail carries a `status: 'in development'`
+sticker — it is public and linked, just unfinished.
 
 `repoUrl` / `demoUrl` / `image` are all optional. A missing URL is never
-rendered, so the card can wait until a project actually ships. Without an image
-the card shows a designed lime-to-orange fallback with the project initials.
+rendered, so a project can appear before its demo exists. Without an image the
+card shows a designed lime-to-orange fallback with the project initials.
 
 ### Images
 
@@ -77,10 +89,13 @@ Put your own files in `public/images/` and point the data files at them.
 | File | Used for |
 | --- | --- |
 | `images/aman-profile.jpg` | the big circular portrait |
-| `images/deco-coffee.jpg` | floating polaroid (left) |
+| `images/deco-campus.jpg` | floating polaroid (left, first in the collage) |
 | `images/deco-camera.jpg` | floating polaroid (right) |
 | `images/deco-street.jpg` | floating polaroid (bottom left) |
-| `images/project-*.jpg` | project thumbnails |
+| `images/project-repolens.jpg` | RepoLens thumbnail |
+| `images/project-deadend.jpg` | Dead End thumbnail |
+| `images/project-image3d.jpg` | Image → 3D Studio thumbnail |
+| `images/project-autocall.jpg` | AutoCall & AutoMail thumbnail |
 
 > **Note:** `aman-profile.jpg` is your real portrait (cropped square for the
 > circular frame). The three decorative polaroids and the project thumbnails are
@@ -94,17 +109,18 @@ Put your own files in `public/images/` and point the data files at them.
 availability stickers, a handwritten “that’s me →” annotation, name in a poster
 display face with an outlined second half, and the exact bio you provided.
 
-**Social section (the main event)** — asymmetric 6-column poster grid:
-Instagram gets the wide card, LinkedIn and the rest fill the grid; each card has
-an accent colour, a hover sweep, a numbered index and an “open profile ↗” cue.
-On mobile every card becomes full-width and stacked.
+**Social section (the main event)** — a three-column poster grid (two columns on
+tablets, one on phones), with Instagram carrying the larger feature treatment.
+Each card has its own accent colour, a hover sweep, a numbered index and an
+“open profile ↗” cue; Discord uses a violet accent, X carries a “rarely active”
+chip, and all external links open in a new tab.
 
 **Projects** — a taped-up board panel with sample cards, technology tags, optional
 repo/demo links and staggered scroll reveals.
 
 **Details worth noticing**
 
-- Accent colour per platform (pink / cobalt / ink / orange / lime).
+- Accent colour per platform (pink / cobalt / violet / ink / orange / lime).
 - Copy email (hero **and** the email card) with an animated “Email copied!” toast,
   including a fallback for browsers without the Clipboard API.
 - Light/dark toggle persisted in `localStorage`, seeded from the system preference
