@@ -169,6 +169,17 @@ describe('Aman Kumar link hub', () => {
     expect(document.documentElement.dataset['theme']).toBe('light');
   });
 
+  it('scrolls back to the top from the footer', () => {
+    const element = render();
+    const scrollTo = vi.fn();
+    Object.defineProperty(window, 'scrollTo', { value: scrollTo, configurable: true });
+
+    element.querySelector<HTMLAnchorElement>('.site-footer__top')?.click();
+
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo.mock.calls[0]?.[0]).toMatchObject({ top: 0, left: 0 });
+  });
+
   it('copies the email address and confirms it with a toast', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {

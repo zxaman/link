@@ -187,3 +187,13 @@
   border: 1.5px solid currentColor;
   border-radius: 50%;
 }
+
+@media (max-width: 380px) {
+  .project__body {
+    padding: 1rem 1.05rem 1.1rem;
+  }
+
+  .project__name {
+    font-size: 1.3rem;
+  }
+}

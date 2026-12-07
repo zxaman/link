@@ -62,6 +62,10 @@
    Small screens: the collage becomes a strip under the hero content so it
    can never sit on top of the photo, name or buttons.
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Tablets and phones: the collage becomes a tidy three-up photo wall under the
+   hero — evenly spaced, bottom-aligned captions, no overlapping prints.
+   -------------------------------------------------------------------------- */
 @media (max-width: 1023px) {
   :host {
     position: static;
@@ -70,38 +74,66 @@
 
   .collage {
     position: static;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    margin-top: 2.6rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+    width: min(100%, 32rem);
+    margin: 2.2rem auto 0;
     padding-inline: 1rem;
   }
 
+  /* calmer tilts keep neighbouring prints from touching on narrow screens */
   .polaroid {
     position: static;
-    width: 6.6rem !important;
-    padding: 5px 5px 0;
+    width: 100% !important;
+    padding: 6px 6px 0;
     box-shadow: 4px 5px 0 rgba(23, 19, 15, 0.16);
+    transform: rotate(-2deg) !important;
     animation-duration: 9s;
+  }
+
+  .polaroid:nth-child(2) {
+    transform: rotate(2.4deg) !important;
+  }
+
+  .polaroid:nth-child(3) {
+    transform: rotate(-1.5deg) !important;
   }
 
   .polaroid:not(.polaroid--strip) {
     display: none;
   }
 
-  .polaroid--strip + .polaroid--strip {
-    margin-left: -1.5rem;
-  }
-
   .polaroid__tape {
     top: -7px;
-    width: 42px;
-    height: 13px;
+    width: 38px;
+    height: 12px;
   }
 
   .polaroid__caption {
-    padding: 0.2rem 0 0.25rem;
-    font-size: 0.78rem;
+    padding: 0.25rem 0.1rem 0.35rem;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    /* captions may run to two lines here — never spill into the next print */
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 380px) {
+  .collage {
+    gap: 0.55rem;
+    padding-inline: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .polaroid {
+    padding: 4px 4px 0;
+  }
+
+  .polaroid__caption {
+    font-size: 0.64rem;
+    padding: 0.2rem 0.05rem 0.3rem;
   }
 }

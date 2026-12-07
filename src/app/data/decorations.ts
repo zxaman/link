@@ -10,7 +10,7 @@
  * the natural shape of its image. Keep `imageWidth` / `imageHeight` in sync
  * with the file to reserve the right space while it loads.
  *
- * `mobileInline: true` keeps the photo in the compact strip that replaces the
+ * `mobileInline: true` keeps the photo in the three-up wall that replaces the
  * collage on small screens — safe, never covering the content.
  */
 export interface Decoration {
@@ -32,7 +32,7 @@ export interface Decoration {
     bottom?: string;
   };
   zIndex?: number;
-  /** Include in the mobile photo strip. */
+  /** Include in the mobile photo wall. */
   mobileInline?: boolean;
   /** Float animation delay in seconds. */
   floatDelay?: number;

@@ -351,3 +351,39 @@
   background: var(--lime);
   color: #17130f;
 }
+
+@media (max-width: 380px) {
+  .card__hit {
+    gap: 0.7rem;
+    padding: 1rem 1.05rem 1.1rem;
+  }
+
+  .social-card--featured .card__hit {
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+
+  .card__icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.25rem;
+  }
+
+  .card__label {
+    font-size: 1.2rem;
+  }
+
+  .social-card--featured .card__label {
+    font-size: 1.3rem;
+  }
+
+  .card__desc {
+    font-size: 0.82rem;
+  }
+
+  .card__copy {
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
