@@ -42,6 +42,10 @@ describe('Aman Kumar link hub', () => {
     expect(instagram?.getAttribute('target')).toBe('_blank');
     expect(instagram?.getAttribute('rel')).toBe('noopener noreferrer');
 
+    const discord = anchors.find((anchor) => anchor.href.includes('discord.com'));
+    expect(discord?.getAttribute('href')).toBe('https://discord.com/users/1072361984344985650');
+    expect(discord?.getAttribute('target')).toBe('_blank');
+
     const email = anchors.find((anchor) => anchor.href.startsWith('mailto:'));
     expect(email?.getAttribute('href')).toBe(`mailto:${PROFILE.email}`);
     expect(email?.getAttribute('target')).toBeNull();
@@ -101,7 +105,7 @@ describe('Aman Kumar link hub', () => {
 
     expect(element.querySelectorAll('app-icon svg').length).toBeGreaterThan(4);
     expect(element.querySelectorAll('app-icon svg path').length).toBeGreaterThan(4);
-    expect(element.querySelectorAll('app-brand-icon svg path').length).toBe(4);
+    expect(element.querySelectorAll('app-brand-icon svg path').length).toBe(5);
   });
 
   it('keeps interactive elements un-nested and every image sourced', () => {

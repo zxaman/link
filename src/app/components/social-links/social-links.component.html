@@ -21,7 +21,6 @@
       @for (link of links; track link.id; let i = $index) {
         <div
           class="slot reveal"
-          [class.slot--featured]="link.featured"
           appReveal
           [style.transition-delay.ms]="i * 70"
         >

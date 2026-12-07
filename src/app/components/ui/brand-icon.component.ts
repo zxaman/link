@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { siGithub, siInstagram, siX } from 'simple-icons';
+import { siDiscord, siGithub, siInstagram, siX } from 'simple-icons';
 
-export type BrandName = 'instagram' | 'linkedin' | 'github' | 'x';
+export type BrandName = 'instagram' | 'linkedin' | 'github' | 'discord' | 'x';
 
 /**
  * LinkedIn was removed from Simple Icons, so its official glyph path is kept
@@ -14,6 +14,7 @@ const BRAND_PATHS: Record<BrandName, string> = {
   instagram: siInstagram.path,
   linkedin: LINKEDIN_PATH,
   github: siGithub.path,
+  discord: siDiscord.path,
   x: siX.path,
 };
 

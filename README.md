@@ -33,7 +33,7 @@ Everything personal lives in four data files — no component surgery needed.
 | What | File |
 | --- | --- |
 | Name, handle, bio, badge, availability, email, portrait | `src/app/data/profile.ts` |
-| Social cards (Instagram, LinkedIn, GitHub, Email, X) | `src/app/data/social-links.ts` |
+| Social cards (Instagram, LinkedIn, GitHub, Discord, Email, X) | `src/app/data/social-links.ts` |
 | The “Things I’ve built 🚀” cards | `src/app/data/projects.ts` |
 | Floating polaroids, their captions, rotation and position | `src/app/data/decorations.ts` |
 | Colours, type scale, spacing, dark palette | `src/styles.scss` (`:root` tokens) |
@@ -58,7 +58,7 @@ Everything personal lives in four data files — no component surgery needed.
   the X card, where visitors are nudged towards Instagram or email instead.
 - `url: null` (or an empty string) still renders a dashed **“coming soon”** card
   instead of a dead link, for any platform you add before it exists.
-- `featured: true` gives a card the wide slot in the poster grid.
+- `featured: true` gives a card the larger feature treatment (bigger icon, label and padding).
 - Email cards get an extra **copy address** button automatically.
 - External links always open in a new tab with `rel="noopener noreferrer"`;
   email uses `mailto:`.
@@ -97,17 +97,18 @@ Put your own files in `public/images/` and point the data files at them.
 availability stickers, a handwritten “that’s me →” annotation, name in a poster
 display face with an outlined second half, and the exact bio you provided.
 
-**Social section (the main event)** — asymmetric 6-column poster grid:
-Instagram gets the wide card, LinkedIn and the rest fill the grid; each card has
-an accent colour, a hover sweep, a numbered index and an “open profile ↗” cue.
-On mobile every card becomes full-width and stacked.
+**Social section (the main event)** — a three-column poster grid (two columns on
+tablets, one on phones), with Instagram carrying the larger feature treatment.
+Each card has its own accent colour, a hover sweep, a numbered index and an
+“open profile ↗” cue; Discord uses a violet accent, X carries a “rarely active”
+chip, and all external links open in a new tab.
 
 **Projects** — a taped-up board panel with sample cards, technology tags, optional
 repo/demo links and staggered scroll reveals.
 
 **Details worth noticing**
 
-- Accent colour per platform (pink / cobalt / ink / orange / lime).
+- Accent colour per platform (pink / cobalt / violet / ink / orange / lime).
 - Copy email (hero **and** the email card) with an animated “Email copied!” toast,
   including a fallback for browsers without the Clipboard API.
 - Light/dark toggle persisted in `localStorage`, seeded from the system preference

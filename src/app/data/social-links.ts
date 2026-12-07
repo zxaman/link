@@ -7,9 +7,9 @@
  * a dead link. Add `featured: true` to give a card the wide poster slot, and
  * `status` to flag a profile you rarely check (e.g. 'rarely active').
  */
-export type SocialPlatform = 'instagram' | 'linkedin' | 'github' | 'x' | 'email';
+export type SocialPlatform = 'instagram' | 'linkedin' | 'github' | 'discord' | 'x' | 'email';
 
-export type AccentKey = 'orange' | 'blue' | 'lime' | 'pink' | 'ink';
+export type AccentKey = 'orange' | 'blue' | 'violet' | 'lime' | 'pink' | 'ink';
 
 export interface SocialLink {
   id: string;
@@ -66,6 +66,16 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     url: 'https://github.com/zxaman',
     accent: 'ink',
     kind: 'Code',
+  },
+  {
+    id: 'discord',
+    platform: 'discord',
+    label: 'Discord',
+    handle: 'Add me as a friend',
+    description: 'Quick chats, gaming and community stuff. The link opens my profile.',
+    url: 'https://discord.com/users/1072361984344985650',
+    accent: 'violet',
+    kind: 'Chat',
   },
   {
     id: 'email',
