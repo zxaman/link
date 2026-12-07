@@ -1,0 +1,327 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.social-card {
+  --accent: var(--orange);
+  --on-accent: #17130f;
+
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 5px 6px 0 var(--shadow);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+/* accent sweep that fills the card on hover/focus */
+.social-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.social-card:not(.social-card--placeholder):hover {
+  transform: translate(-3px, -4px) rotate(-0.5deg);
+  box-shadow: 9px 10px 0 var(--shadow);
+}
+
+.social-card:not(.social-card--placeholder):hover::before,
+.social-card:not(.social-card--placeholder):focus-within::before {
+  transform: translateY(0);
+}
+
+.social-card:not(.social-card--placeholder):focus-within {
+  transform: translate(-2px, -3px);
+  box-shadow: 8px 9px 0 var(--shadow);
+}
+
+/* ---------------------------------- accents ------------------------------ */
+
+.social-card--orange {
+  --accent: var(--orange);
+  --on-accent: #17130f;
+}
+
+.social-card--pink {
+  --accent: var(--pink);
+  --on-accent: #17130f;
+}
+
+.social-card--lime {
+  --accent: var(--lime);
+  --on-accent: #17130f;
+}
+
+.social-card--blue {
+  --accent: var(--blue);
+  --on-accent: var(--paper);
+}
+
+.social-card--ink {
+  --accent: var(--ink);
+  --on-accent: var(--paper);
+}
+
+/* ---------------------------------- layout ------------------------------- */
+
+.card__hit {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.1rem 1.25rem 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.card__hit--static {
+  cursor: default;
+}
+
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--ease-out);
+}
+
+.card__number {
+  font-variant-numeric: tabular-nums;
+}
+
+.card__soon-flag {
+  padding: 0.12rem 0.45rem;
+  border: 1.5px dashed color-mix(in srgb, var(--line) 45%, transparent);
+  border-radius: 999px;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.card__main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.35rem;
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.social-card--instagram .card__icon {
+  background: radial-gradient(circle at 28% 108%, #fdf497 0%, #fd5949 44%, #d6249f 62%, #285aeb 92%);
+  color: #ffffff;
+}
+
+.social-card:not(.social-card--placeholder):hover .card__icon,
+.social-card:not(.social-card--placeholder):focus-within .card__icon {
+  transform: rotate(-7deg) scale(1.05);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.card__label {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.card__handle {
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: color 0.3s var(--ease-out);
+}
+
+.card__desc {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  transition: color 0.3s var(--ease-out);
+}
+
+.card__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card__cta-icon {
+  display: inline-flex;
+  font-size: 1rem;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.card__cta-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.social-card:not(.social-card--placeholder):hover .card__cta-icon {
+  transform: translate(3px, -2px);
+}
+
+.card__note {
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  line-height: 1;
+  text-align: right;
+  rotate: -2deg;
+  transition: color 0.3s var(--ease-out);
+}
+
+/* hover state colours follow the accent */
+.social-card:not(.social-card--placeholder):hover .card__hit,
+.social-card:not(.social-card--placeholder):focus-within .card__hit {
+  color: var(--on-accent);
+}
+
+.social-card:not(.social-card--placeholder):hover .card__top,
+.social-card:not(.social-card--placeholder):hover .card__handle,
+.social-card:not(.social-card--placeholder):hover .card__desc,
+.social-card:not(.social-card--placeholder):hover .card__note,
+.social-card:not(.social-card--placeholder):focus-within .card__top,
+.social-card:not(.social-card--placeholder):focus-within .card__handle,
+.social-card:not(.social-card--placeholder):focus-within .card__desc,
+.social-card:not(.social-card--placeholder):focus-within .card__note {
+  color: color-mix(in srgb, var(--on-accent) 82%, transparent);
+}
+
+/* -------------------------------- featured -------------------------------- */
+
+.social-card--featured .card__hit {
+  gap: 0.95rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.social-card--featured .card__icon {
+  width: 3.7rem;
+  height: 3.7rem;
+  border-radius: 18px;
+  font-size: 1.7rem;
+}
+
+.social-card--featured .card__label {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+}
+
+.social-card--featured .card__desc {
+  max-width: 46ch;
+  font-size: 0.92rem;
+}
+
+/* ------------------------------- placeholder ------------------------------ */
+
+.social-card--placeholder {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--card) 45%, transparent);
+  box-shadow: none;
+}
+
+.social-card--placeholder .card__icon {
+  background: color-mix(in srgb, var(--accent) 30%, var(--card));
+  box-shadow: none;
+}
+
+.social-card--placeholder .card__cta {
+  color: var(--ink-faint);
+}
+
+/* ------------------------------ copy button ------------------------------- */
+
+.card__copy {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper-3);
+  color: var(--ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.card__copy:hover {
+  transform: rotate(-8deg) scale(1.06);
+  background: var(--lime);
+  color: #17130f;
+}
+
+.is-copied .card__copy {
+  background: var(--lime);
+  color: #17130f;
+}

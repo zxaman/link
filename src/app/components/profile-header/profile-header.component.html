@@ -1,0 +1,74 @@
+<section class="hero" aria-labelledby="profile-name">
+  <div class="hero__sun" aria-hidden="true"></div>
+
+  <div class="hero__inner shell">
+    <p class="hero__badge">
+      <span class="hero__badge-spark" aria-hidden="true">✱</span>
+      {{ profile.badge }}
+    </p>
+
+    <div class="portrait">
+      <div class="portrait__orbit" aria-hidden="true">
+        <span class="portrait__orbit-dot"></span>
+      </div>
+
+      <div class="portrait__frame">
+        <img
+          class="portrait__photo"
+          [src]="profile.photo"
+          [alt]="profile.photoAlt"
+          width="1024"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+
+      <span class="sticker sticker--hi" aria-hidden="true">hi! 👋</span>
+      <span class="sticker sticker--status">
+        <span class="sticker__dot" aria-hidden="true"></span>
+        {{ profile.availability }}
+      </span>
+      <span class="sticker sticker--star" aria-hidden="true">✦</span>
+
+      <p class="portrait__note" aria-hidden="true">
+        <span>that&rsquo;s me</span>
+        <app-doodle name="arrow-curve" class="portrait__note-arrow" />
+      </p>
+    </div>
+
+    <h1 id="profile-name" class="hero__name">
+      <span class="hero__name-first">{{ profile.firstName }}</span>
+      <span class="hero__name-last">{{ profile.lastName }}</span>
+    </h1>
+
+    <span class="hero__squiggle" aria-hidden="true"></span>
+
+    <p class="hero__handle">
+      <span class="hero__rule" aria-hidden="true"></span>
+      {{ profile.handle }} · {{ profile.location }}
+      <span class="hero__rule" aria-hidden="true"></span>
+    </p>
+
+    <p class="hero__bio">&ldquo;{{ profile.bio }}&rdquo;</p>
+
+    <div class="hero__actions">
+      <button type="button" class="btn btn--primary" (click)="copyEmail()">
+        <span class="btn__icon"><app-icon [name]="copied() ? 'check' : 'copy'" /></span>
+        {{ copied() ? 'Copied!' : 'Copy email' }}
+      </button>
+
+      <a class="btn" [href]="'mailto:' + profile.email">
+        <span class="btn__icon"><app-icon name="send" /></span>
+        Say hello
+      </a>
+    </div>
+
+    <p class="hero__scroll">
+      <span>scroll for the links</span>
+      <span class="hero__scroll-icon"><app-icon name="arrow-down" /></span>
+    </p>
+  </div>
+
+  <app-decorative-gallery />
+</section>

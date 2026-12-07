@@ -1,0 +1,77 @@
+<article [class]="cardClasses()" [class.is-copied]="copied()">
+  @if (isActive()) {
+    <a
+      class="card__hit"
+      [href]="href()"
+      [attr.target]="isExternal() ? '_blank' : null"
+      [attr.rel]="isExternal() ? 'noopener noreferrer' : null"
+    >
+      <ng-container *ngTemplateOutlet="body" />
+      @if (isExternal()) {
+        <span class="sr-only">(opens in a new tab)</span>
+      }
+    </a>
+  } @else {
+    <div class="card__hit card__hit--static">
+      <ng-container *ngTemplateOutlet="body" />
+    </div>
+  }
+
+  @if (isEmail()) {
+    <button
+      type="button"
+      class="card__copy"
+      (click)="copyEmail()"
+      [attr.aria-label]="copied() ? 'Email address copied' : 'Copy email address'"
+      [attr.title]="copied() ? 'Copied!' : 'Copy email address'"
+    >
+      <app-icon [name]="copied() ? 'check' : 'copy'" />
+    </button>
+  }
+</article>
+
+<ng-template #body>
+  <span class="card__top">
+    <span class="card__kind">{{ link().kind }}</span>
+    @if (isActive() && !isEmail()) {
+      <span class="card__number" aria-hidden="true">{{ number() }}</span>
+    } @else if (!isActive()) {
+      <span class="card__soon-flag">soon</span>
+    }
+  </span>
+
+  <span class="card__main">
+    <span class="card__icon">
+      @if (isEmail()) {
+        <app-icon name="mail" />
+      } @else {
+        <app-brand-icon [name]="brand()" />
+      }
+    </span>
+
+    <span class="card__text">
+      <span class="card__label">{{ link().label }}</span>
+      <span class="card__handle">{{ link().handle }}</span>
+    </span>
+  </span>
+
+  <span class="card__desc">{{ link().description }}</span>
+
+  <span class="card__bottom">
+    <span class="card__cta">
+      @if (isActive()) {
+        {{ isEmail() ? 'Write to me' : 'Open profile' }}
+        <span class="card__cta-icon">
+          <app-icon [name]="isEmail() ? 'send' : 'arrow-up-right'" />
+        </span>
+      } @else {
+        <span class="card__cta-dot" aria-hidden="true"></span>
+        Link coming soon
+      }
+    </span>
+
+    @if (link().note) {
+      <span class="card__note">{{ link().note }}</span>
+    }
+  </span>
+</ng-template>

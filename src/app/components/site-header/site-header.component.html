@@ -1,0 +1,24 @@
+<header class="masthead" id="page-top">
+  <div class="masthead__inner shell">
+    <a class="brand" href="#page-top" aria-label="Aman Kumar — back to top">
+      <span class="brand__mark" aria-hidden="true">AK</span>
+      <span class="brand__name">aman<span class="brand__dot">.</span>k</span>
+    </a>
+
+    <nav class="nav" aria-label="Page sections">
+      <a class="nav__link" href="#links">Links</a>
+      <a class="nav__link" href="#projects">Projects</a>
+      <a class="nav__link nav__link--mail" [href]="'mailto:' + profile.email">Say hi</a>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      (click)="theme.toggle()"
+      [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+      [attr.title]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+    >
+      <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" />
+    </button>
+  </div>
+</header>

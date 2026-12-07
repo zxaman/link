@@ -1,0 +1,129 @@
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--line) 16%, transparent);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--orange);
+  color: #17130f;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  rotate: -6deg;
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition: rotate 0.3s var(--ease-spring);
+
+  .brand:hover & {
+    rotate: 4deg;
+  }
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+
+.brand__dot {
+  color: var(--orange);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.nav__link {
+  padding: 0.4rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+
+  &:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--line) 8%, transparent);
+  }
+}
+
+.nav__link--mail {
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--shadow);
+
+  &:hover {
+    background: var(--lime);
+    color: #17130f;
+    box-shadow: 3px 3px 0 var(--shadow);
+    transform: translate(-1px, -1px);
+  }
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition: transform 0.3s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: rotate(-14deg) scale(1.05);
+    background: var(--paper-3);
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead__inner {
+    min-height: 4rem;
+  }
+
+  .nav__link:not(.nav__link--mail) {
+    display: none;
+  }
+
+  .brand__name {
+    font-size: 1.1rem;
+  }
+}

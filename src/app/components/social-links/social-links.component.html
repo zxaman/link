@@ -1,0 +1,37 @@
+<section id="links" class="links" aria-labelledby="links-title">
+  <div class="shell">
+    <header class="links__head">
+      <div class="links__titles">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>01 — the important part</p>
+        <h2 id="links-title" class="section-title">
+          Find me <span class="links__accent">online</span>
+        </h2>
+      </div>
+
+      <div class="links__aside">
+        <p class="hand links__hint">
+          take your pick
+          <app-doodle name="arrow-curve" class="links__hint-arrow" />
+        </p>
+        <p class="links__count"><strong>{{ liveCount }}</strong> ways to connect</p>
+      </div>
+    </header>
+
+    <div class="social-grid">
+      @for (link of links; track link.id; let i = $index) {
+        <div
+          class="slot reveal"
+          [class.slot--featured]="link.featured"
+          appReveal
+          [style.transition-delay.ms]="i * 70"
+        >
+          <app-social-card [link]="link" [index]="i" />
+        </div>
+      }
+    </div>
+
+    <p class="links__foot hand">
+      profiles open in a new tab · the email opens your mail app.
+    </p>
+  </div>
+</section>

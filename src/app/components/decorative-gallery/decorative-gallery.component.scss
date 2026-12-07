@@ -1,0 +1,107 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+.collage {
+  position: absolute;
+  inset: 0;
+}
+
+.polaroid {
+  position: absolute;
+  margin: 0;
+  padding: 9px 9px 0;
+  border: 1.5px solid #17130f;
+  border-radius: 5px;
+  background: #fffdf6;
+  box-shadow: 7px 9px 0 rgba(23, 19, 15, 0.16);
+  animation: float-soft 8s ease-in-out infinite;
+}
+
+.polaroid__tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(255, 255, 255, 0.55);
+  border-block: 1px solid rgba(23, 19, 15, 0.07);
+  backdrop-filter: blur(1px);
+}
+
+.polaroid__photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #e8dcc6;
+}
+
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid__caption {
+  padding: 0.3rem 0.2rem 0.4rem;
+  color: #4a4038;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Small screens: the collage becomes a strip under the hero content so it
+   can never sit on top of the photo, name or buttons.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  :host {
+    position: static;
+    pointer-events: auto;
+  }
+
+  .collage {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 2.6rem;
+    padding-inline: 1rem;
+  }
+
+  .polaroid {
+    position: static;
+    width: 7.2rem !important;
+    padding: 5px 5px 0;
+    box-shadow: 4px 5px 0 rgba(23, 19, 15, 0.16);
+    animation-duration: 9s;
+  }
+
+  .polaroid:not(.polaroid--strip) {
+    display: none;
+  }
+
+  .polaroid--strip + .polaroid--strip {
+    margin-left: -1.4rem;
+  }
+
+  .polaroid__tape {
+    top: -7px;
+    width: 42px;
+    height: 13px;
+  }
+
+  .polaroid__caption {
+    padding: 0.2rem 0 0.25rem;
+    font-size: 0.78rem;
+  }
+}
