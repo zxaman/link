@@ -82,9 +82,9 @@ Put your own files in `public/images/` and point the data files at them.
 | `images/deco-street.jpg` | floating polaroid (bottom left) |
 | `images/project-*.jpg` | project thumbnails |
 
-> **Note:** the images in this repository are AI-generated stand-ins so the
-> layout can be reviewed. Replace them with real photos of yourself before
-> sharing the URL.
+> **Note:** `aman-profile.jpg` is your real portrait (cropped square for the
+> circular frame). The three decorative polaroids and the project thumbnails are
+> still AI-generated stand-ins — swap in your own photos before sharing the URL.
 
 ---
 

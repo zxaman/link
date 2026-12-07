@@ -32,5 +32,5 @@ export const PROFILE: Profile = {
   location: 'India',
   email: 'amankumardk1@gmail.com',
   photo: 'images/aman-profile.jpg',
-  photoAlt: 'Formal portrait of Aman Kumar',
+  photoAlt: 'Aman Kumar smiling at Cloud Community Day',
 };
