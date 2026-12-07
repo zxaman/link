@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './app';
+import { SocialCardComponent } from './components/social-links/social-card.component';
 import { PROFILE } from './data/profile';
 import { PROJECTS } from './data/projects';
-import { SOCIAL_LINKS } from './data/social-links';
+import { SOCIAL_LINKS, SocialLink } from './data/social-links';
 
 describe('Aman Kumar link hub', () => {
   beforeEach(async () => {
@@ -46,13 +47,39 @@ describe('Aman Kumar link hub', () => {
     expect(email?.getAttribute('target')).toBeNull();
   });
 
-  it('renders a non-clickable placeholder when a profile URL is missing', () => {
+  it('renders the X profile with a low-activity hint', () => {
     const element = render();
-    const placeholder = element.querySelector('.social-card--placeholder');
+    const cards = Array.from(element.querySelectorAll('.social-card'));
+    const xCard = cards.find((card) => card.textContent?.includes('@AMANKUM73320481'));
+    const xLink = xCard?.querySelector<HTMLAnchorElement>('a.card__hit');
 
-    expect(placeholder).not.toBeNull();
-    expect(placeholder?.querySelector('a')).toBeNull();
-    expect(placeholder?.textContent).toContain('Link coming soon');
+    expect(xLink?.getAttribute('href')).toBe('https://x.com/AMANKUM73320481');
+    expect(xLink?.getAttribute('target')).toBe('_blank');
+    expect(xCard?.querySelector('.card__status')?.textContent).toContain('rarely active');
+  });
+
+  it('renders a non-clickable placeholder when a profile URL is missing', () => {
+    // The live config has a URL for every platform now, so this behaviour is
+    // covered against the card component directly with a URL-less stub.
+    const stub: SocialLink = {
+      id: 'stub',
+      platform: 'x',
+      label: 'Placeholder',
+      handle: '@pending',
+      description: 'No URL yet.',
+      url: null,
+      accent: 'lime',
+      kind: 'Social',
+    };
+
+    const fixture = TestBed.createComponent(SocialCardComponent);
+    fixture.componentRef.setInput('link', stub);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.social-card--placeholder')).not.toBeNull();
+    expect(element.querySelector('a')).toBeNull();
+    expect(element.textContent).toContain('Link coming soon');
   });
 
   it('shows every configured project without inventing links', () => {

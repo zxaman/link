@@ -45,16 +45,19 @@ Everything personal lives in four data files — no component surgery needed.
   id: 'x',
   platform: 'x',
   label: 'X',
-  handle: '@your_handle',
-  description: 'Thoughts in 280 characters.',
-  url: 'https://x.com/your_handle', // ← paste it and the card goes live
+  handle: '@AMANKUM73320481',
+  description: 'Mostly here to read. I post rarely.',
+  url: 'https://x.com/AMANKUM73320481', // ← paste it and the card goes live
   accent: 'lime',
   kind: 'Social',
+  status: 'rarely active', // optional chip beside the label
 }
 ```
 
-- `url: null` (or an empty string) renders a dashed **“coming soon”** card instead
-  of a dead link — that is how X ships today.
+- `status: 'rarely active'` adds a small chip next to the platform label — used on
+  the X card, where visitors are nudged towards Instagram or email instead.
+- `url: null` (or an empty string) still renders a dashed **“coming soon”** card
+  instead of a dead link, for any platform you add before it exists.
 - `featured: true` gives a card the wide slot in the poster grid.
 - Email cards get an extra **copy address** button automatically.
 - External links always open in a new tab with `rel="noopener noreferrer"`;

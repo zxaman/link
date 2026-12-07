@@ -32,7 +32,13 @@
 
 <ng-template #body>
   <span class="card__top">
-    <span class="card__kind">{{ link().kind }}</span>
+    <span class="card__tags">
+      <span class="card__kind">{{ link().kind }}</span>
+      @if (link().status) {
+        <span class="card__status">{{ link().status }}</span>
+      }
+    </span>
+
     @if (isActive() && !isEmail()) {
       <span class="card__number" aria-hidden="true">{{ number() }}</span>
     } @else if (!isActive()) {

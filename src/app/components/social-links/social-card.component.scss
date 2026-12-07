@@ -104,8 +104,28 @@
   transition: color 0.3s var(--ease-out);
 }
 
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .card__number {
   font-variant-numeric: tabular-nums;
+}
+
+.card__status {
+  padding: 0.1rem 0.45rem 0.12rem;
+  border: 1.5px dashed color-mix(in srgb, var(--line) 38%, transparent);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition:
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
 }
 
 .card__soon-flag {
@@ -240,10 +260,12 @@
 }
 
 .social-card:not(.social-card--placeholder):hover .card__top,
+.social-card:not(.social-card--placeholder):hover .card__status,
 .social-card:not(.social-card--placeholder):hover .card__handle,
 .social-card:not(.social-card--placeholder):hover .card__desc,
 .social-card:not(.social-card--placeholder):hover .card__note,
 .social-card:not(.social-card--placeholder):focus-within .card__top,
+.social-card:not(.social-card--placeholder):focus-within .card__status,
 .social-card:not(.social-card--placeholder):focus-within .card__handle,
 .social-card:not(.social-card--placeholder):focus-within .card__desc,
 .social-card:not(.social-card--placeholder):focus-within .card__note {
