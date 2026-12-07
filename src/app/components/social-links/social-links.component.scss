@@ -1,0 +1,130 @@
+.links {
+  padding-block: clamp(2.6rem, 6vw, 4.2rem) clamp(2.8rem, 6vw, 4.5rem);
+}
+
+.links__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.3rem 2rem;
+  margin-bottom: clamp(1.7rem, 3.5vw, 2.5rem);
+}
+
+.links__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.links__accent {
+  color: var(--orange);
+}
+
+.links__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  text-align: right;
+}
+
+.links__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.links__hint-arrow {
+  width: 3.2rem;
+  height: 2.4rem;
+  color: var(--orange);
+  rotate: 92deg;
+}
+
+.links__count {
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.links__count strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.slot {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.slot--featured {
+  grid-column: span 4;
+}
+
+.links__foot {
+  margin-top: 1.7rem;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slot {
+    grid-column: span 1;
+  }
+
+  .slot--featured {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .links__head {
+    align-items: flex-start;
+  }
+
+  .links__aside {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .links__hint-arrow {
+    display: none;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .slot,
+  .slot--featured {
+    grid-column: span 1;
+  }
+
+  .links__foot {
+    font-size: 1rem;
+  }
+}

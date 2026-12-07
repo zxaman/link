@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aman Kumar — Links, projects & the internet</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Aman Kumar (@_.amankumar909) — one link for Instagram, LinkedIn, GitHub, X and email. Just a human exploring the internet, building things and connecting with people."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7efe1" />
+    <meta name="author" content="Aman Kumar" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="images/aman-profile.jpg" />
+
+    <!-- Social preview. Replace the placeholder domain with your live URL after deploying. -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Aman Kumar — one link for everything" />
+    <meta
+      property="og:description"
+      content="Instagram, LinkedIn, GitHub, email and the things I've built — all in one place."
+    />
+    <meta property="og:image" content="images/aman-profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      Theme is resolved before first paint so there is no flash of the wrong
+      palette. The ThemeService reads the same value back on boot.
+    -->
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('aman-link-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#14110e' : '#f7efe1');
+        } catch {
+          /* private mode — fall back to the light default */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

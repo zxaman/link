@@ -1,0 +1,62 @@
+<article class="project">
+  <div class="project__media">
+    @if (project().image) {
+      <img
+        [src]="project().image"
+        [alt]="project().imageAlt ?? project().name"
+        width="900"
+        height="563"
+        loading="lazy"
+        decoding="async"
+      />
+    } @else {
+      <div class="project__fallback" aria-hidden="true">
+        <span>{{ initials() }}</span>
+      </div>
+    }
+
+    @if (project().isSample) {
+      <span class="project__flag project__flag--sample">sample</span>
+    }
+
+    @if (project().year) {
+      <span class="project__flag project__flag--year">{{ project().year }}</span>
+    }
+  </div>
+
+  <div class="project__body">
+    <h3 class="project__name">{{ project().name }}</h3>
+    <p class="project__desc">{{ project().description }}</p>
+
+    <ul class="project__tags" aria-label="Technologies used">
+      @for (tag of project().tags; track tag) {
+        <li>{{ tag }}</li>
+      }
+    </ul>
+
+    <div class="project__links">
+      @if (project().repoUrl; as repoUrl) {
+        <a class="project__link" [href]="repoUrl" target="_blank" rel="noopener noreferrer">
+          <app-brand-icon name="github" />
+          Repository
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      }
+
+      @if (project().demoUrl; as demoUrl) {
+        <a class="project__link project__link--demo" [href]="demoUrl" target="_blank" rel="noopener noreferrer">
+          Live demo
+          <app-icon name="arrow-up-right" />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      }
+
+      @if (!hasLinks()) {
+        <span class="project__soon">
+          <span class="project__soon-dot" aria-hidden="true"></span>
+          Links coming soon
+        </span>
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+main {
+  display: block;
+}
+
+.ribbon {
+  position: relative;
+  width: 104%;
+  margin-left: -2%;
+  overflow: hidden;
+  rotate: -1.1deg;
+  border-block: 2px solid var(--line);
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: 0.7rem;
+}
+
+.ribbon__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.7vw, 1.05rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marquee 34s linear infinite;
+}
+
+.ribbon__item {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1.15rem;
+}
+
+.ribbon__star {
+  margin-left: 1.15rem;
+  color: var(--orange);
+  font-size: 0.95em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon__track {
+    animation: none;
+  }
+}

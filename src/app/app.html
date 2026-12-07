@@ -1,0 +1,24 @@
+<a class="skip-link" href="#links">Skip to the links</a>
+
+<app-site-header />
+
+<main>
+  <app-profile-header />
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__track">
+      @for (item of ribbonItems; track $index) {
+        <span class="ribbon__item">
+          {{ item }}
+          <span class="ribbon__star">✱</span>
+        </span>
+      }
+    </div>
+  </div>
+
+  <app-social-links />
+  <app-project-section />
+</main>
+
+<app-footer />
+<app-toast />

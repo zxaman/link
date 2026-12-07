@@ -1,0 +1,29 @@
+<div class="collage" aria-hidden="true">
+  @for (decoration of decorations; track decoration.id) {
+    <figure
+      class="polaroid"
+      [class.polaroid--strip]="decoration.mobileInline"
+      [style.top]="decoration.position.top"
+      [style.left]="decoration.position.left ?? null"
+      [style.right]="decoration.position.right ?? null"
+      [style.bottom]="decoration.position.bottom ?? null"
+      [style.width.px]="decoration.width"
+      [style.transform]="rotate(decoration)"
+      [style.zIndex]="decoration.zIndex ?? 1"
+      [style.animationDelay.s]="decoration.floatDelay ?? 0"
+    >
+      <span class="polaroid__tape"></span>
+      <span class="polaroid__photo">
+        <img
+          [src]="decoration.src"
+          [alt]="decoration.alt"
+          width="420"
+          height="420"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <figcaption class="polaroid__caption">{{ decoration.caption }}</figcaption>
+    </figure>
+  }
+</div>
