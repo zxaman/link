@@ -65,13 +65,22 @@ Everything personal lives in four data files — no component surgery needed.
 
 ### Projects
 
-The three entries are sample data, flagged with `isSample: true` so each card
-shows a small **sample** sticker (and the section carries a “Sample data — edit
-`src/app/data/projects.ts`” note). Replace them with real work and drop the flag.
+Four real projects, each linking to its repository:
+
+| Project | Repository |
+| --- | --- |
+| RepoLens | `github.com/zxaman/RepoLens` |
+| Dead End | `github.com/zxaman/angular-based-game` |
+| Image → 3D Studio | `github.com/zxaman/3d-model` |
+| AutoCall & AutoMail | `github.com/zxaman/automail-autocaller` |
+
+Taglines are intentionally **20 characters or fewer** so they read as poster
+captions beside the thumbnail. AutoCall & AutoMail carries a `status: 'in development'`
+sticker — it is public and linked, just unfinished.
 
 `repoUrl` / `demoUrl` / `image` are all optional. A missing URL is never
-rendered, so the card can wait until a project actually ships. Without an image
-the card shows a designed lime-to-orange fallback with the project initials.
+rendered, so a project can appear before its demo exists. Without an image the
+card shows a designed lime-to-orange fallback with the project initials.
 
 ### Images
 
@@ -83,7 +92,10 @@ Put your own files in `public/images/` and point the data files at them.
 | `images/deco-campus.jpg` | floating polaroid (left, first in the collage) |
 | `images/deco-camera.jpg` | floating polaroid (right) |
 | `images/deco-street.jpg` | floating polaroid (bottom left) |
-| `images/project-*.jpg` | project thumbnails |
+| `images/project-repolens.jpg` | RepoLens thumbnail |
+| `images/project-deadend.jpg` | Dead End thumbnail |
+| `images/project-image3d.jpg` | Image → 3D Studio thumbnail |
+| `images/project-autocall.jpg` | AutoCall & AutoMail thumbnail |
 
 > **Note:** `aman-profile.jpg` is your real portrait (cropped square for the
 > circular frame). The three decorative polaroids and the project thumbnails are

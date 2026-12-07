@@ -72,19 +72,19 @@
   text-wrap: pretty;
 }
 
-.projects__sample {
+.projects__note {
   flex: none;
   max-width: 24rem;
   padding: 0.45rem 0.8rem;
   border: 1.5px dashed color-mix(in srgb, var(--line) 32%, transparent);
   border-radius: 12px;
-  color: var(--ink-faint);
-  font-size: 0.68rem;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
   line-height: 1.45;
   letter-spacing: 0.02em;
 }
 
-.projects__sample-dot {
+.projects__note-dot {
   display: inline-block;
   width: 0.42rem;
   height: 0.42rem;
@@ -94,16 +94,21 @@
   vertical-align: 0.05em;
 }
 
-.projects__sample code {
-  color: var(--ink-soft);
-  font-family: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
-  font-size: 0.66rem;
-  overflow-wrap: anywhere;
+.projects__note a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.projects__note a:hover {
+  color: var(--orange);
 }
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
 }
 
@@ -114,10 +119,6 @@
 }
 
 @media (max-width: 900px) {
-  .projects__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .projects__sticker {
     font-size: 1rem;
   }

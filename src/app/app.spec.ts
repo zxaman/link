@@ -86,18 +86,43 @@ describe('Aman Kumar link hub', () => {
     expect(element.textContent).toContain('Link coming soon');
   });
 
-  it('shows every configured project without inventing links', () => {
+  it('renders every configured project with a working repository link', () => {
     const element = render();
     expect(element.querySelectorAll('app-project-card').length).toBe(PROJECTS.length);
 
-    const projects = Array.from(element.querySelectorAll('.project'));
-    for (const project of projects) {
-      expect(project.querySelector('.project__name')?.textContent?.trim()).toBeTruthy();
-      expect(project.querySelectorAll('.project__tags li').length).toBeGreaterThan(0);
+    for (const card of Array.from(element.querySelectorAll('.project'))) {
+      expect(card.querySelector('.project__name')?.textContent?.trim()).toBeTruthy();
+      expect(card.querySelectorAll('.project__tags li').length).toBeGreaterThan(0);
     }
 
-    expect(element.querySelectorAll('.project__link').length).toBe(0);
-    expect(element.querySelectorAll('.project__soon').length).toBe(PROJECTS.length);
+    const repoLinks = Array.from(element.querySelectorAll<HTMLAnchorElement>('.project__link'));
+    expect(repoLinks.length).toBe(PROJECTS.length);
+
+    for (const link of repoLinks) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+    }
+
+    for (const project of PROJECTS) {
+      expect(repoLinks.some((link) => link.getAttribute('href') === project.repoUrl)).toBe(true);
+    }
+
+    expect(element.querySelectorAll('.project__soon').length).toBe(0);
+  });
+
+  it('keeps every project tagline within the 20-character brief', () => {
+    for (const project of PROJECTS) {
+      expect(project.description.length, project.name).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it('flags the project that is still in development', () => {
+    const element = render();
+    const flags = Array.from(element.querySelectorAll('.project__flag')).map((flag) =>
+      flag.textContent?.trim(),
+    );
+
+    expect(flags).toContain('in development');
   });
 
   it('draws the Lucide UI icons and the official brand glyphs', () => {
@@ -105,7 +130,11 @@ describe('Aman Kumar link hub', () => {
 
     expect(element.querySelectorAll('app-icon svg').length).toBeGreaterThan(4);
     expect(element.querySelectorAll('app-icon svg path').length).toBeGreaterThan(4);
-    expect(element.querySelectorAll('app-brand-icon svg path').length).toBe(5);
+    // one brand glyph per non-email social card, plus one per project repository
+    expect(element.querySelectorAll('.social-card app-brand-icon svg path').length).toBe(5);
+    expect(element.querySelectorAll('.project app-brand-icon svg path').length).toBe(
+      PROJECTS.filter((project) => project.repoUrl).length,
+    );
   });
 
   it('keeps interactive elements un-nested and every image sourced', () => {

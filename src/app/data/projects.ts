@@ -2,29 +2,34 @@
  * ---------------------------------------------------------------------------
  * PROJECTS CONFIG — the secondary "Things I've Built 🚀" section.
  * ---------------------------------------------------------------------------
- * The three entries below are editable sample data, marked with
- * `isSample: true` so they render a small "sample" sticker. Replace them with
- * your real projects (or add more) and delete the flag.
+ * Real projects now: every card links straight to an existing repository.
  *
- * `repoUrl` and `demoUrl` are optional: when a URL is `null`, empty or missing,
- * the matching button is not rendered at all — no broken links, ever.
+ * Taglines are deliberately kept to 20 characters or fewer — they read as
+ * poster captions next to the thumbnail rather than paragraphs.
+ *
+ * `repoUrl`, `demoUrl` and `image` are optional. When a URL is `null`, empty or
+ * missing the matching button is not rendered at all, so a half-finished
+ * project never shows a broken link. `status` adds a small sticker on the
+ * thumbnail (e.g. 'in development').
  *
  * Example of a fully filled entry:
  *
  *   {
  *     id: 'my-project',
  *     name: 'My Project',
- *     description: 'One line about what it does and why it exists.',
+ *     description: 'Short tagline',       // ≤ 20 characters
  *     tags: ['Angular', 'TypeScript'],
  *     image: 'images/project-my-project.jpg', // or null for a designed fallback
  *     imageAlt: 'Screenshot of My Project',
  *     repoUrl: 'https://github.com/zxaman/my-project',
  *     demoUrl: 'https://my-project.example.com',
+ *     status: 'in development',
  *   }
  */
 export interface Project {
   id: string;
   name: string;
+  /** Poster tagline — 20 characters max. */
   description: string;
   tags: readonly string[];
   /** Path inside `public/images/` — optional, a designed fallback is shown otherwise. */
@@ -32,49 +37,47 @@ export interface Project {
   imageAlt?: string;
   repoUrl?: string | null;
   demoUrl?: string | null;
-  year?: string;
-  /** Marks placeholder content so it is obvious what still needs editing. */
-  isSample?: boolean;
+  /** Small sticker on the thumbnail, e.g. 'in development'. */
+  status?: string;
 }
 
 export const PROJECTS: readonly Project[] = [
   {
-    id: 'focusflow',
-    name: 'FocusFlow',
-    description:
-      'A calm pomodoro timer with ambient soundscapes and a daily streak — built to make deep work feel less like a chore.',
-    tags: ['Angular', 'TypeScript', 'SCSS'],
-    image: 'images/project-focusflow.jpg',
-    imageAlt: 'A minimal focus timer interface on a laptop screen',
-    repoUrl: null, // TODO: add your repository URL
-    demoUrl: null, // TODO: add your live demo URL
-    year: '2025',
-    isSample: true,
+    id: 'repolens',
+    name: 'RepoLens',
+    description: 'Understand your code',
+    tags: ['Electron', 'Angular', 'TypeScript'],
+    image: 'images/project-repolens.jpg',
+    imageAlt: 'A dependency graph of a codebase on a laptop screen',
+    repoUrl: 'https://github.com/zxaman/RepoLens',
   },
   {
-    id: 'palette-party',
-    name: 'Palette Party',
-    description:
-      'A playful colour palette generator that turns any photo into a shareable set of swatches. Built while learning about colour spaces.',
-    tags: ['TypeScript', 'Canvas', 'Design'],
-    image: 'images/project-palette.jpg',
-    imageAlt: 'Fanned out colour swatch cards on a cream desk',
-    repoUrl: null, // TODO: add your repository URL
-    demoUrl: null, // TODO: add your live demo URL
-    year: '2025',
-    isSample: true,
+    id: 'dead-end',
+    name: 'Dead End',
+    description: 'Zombie survival FPS',
+    tags: ['Angular', 'Three.js', 'TypeScript'],
+    image: 'images/project-deadend.jpg',
+    imageAlt: 'A low-poly coastal survival arena at dusk',
+    repoUrl: 'https://github.com/zxaman/angular-based-game',
   },
   {
-    id: 'shelf',
-    name: 'Shelf',
-    description:
-      'A tiny, opinionated reading tracker. Log a book in two taps, get a clean year-in-review poster at the end of it.',
-    tags: ['Angular', 'RxJS', 'PWA'],
-    image: 'images/project-shelf.jpg',
-    imageAlt: 'A code editor window on a cosy desk',
-    repoUrl: null, // TODO: add your repository URL
-    demoUrl: null, // TODO: add your live demo URL
-    year: '2026',
-    isSample: true,
+    id: 'image-to-3d',
+    name: 'Image → 3D Studio',
+    description: 'Turn images into 3D',
+    tags: ['Angular 22', 'Three.js', 'TypeScript'],
+    image: 'images/project-image3d.jpg',
+    imageAlt: 'A photograph turning into a wireframe 3D model',
+    repoUrl: 'https://github.com/zxaman/3d-model',
+  },
+  {
+    id: 'autocall-automail',
+    name: 'AutoCall & AutoMail',
+    description: 'Call & email hub',
+    tags: ['Angular', 'TypeScript', 'Docker'],
+    image: 'images/project-autocall.jpg',
+    imageAlt: 'A paper-cut illustration of calls, contacts and email',
+    repoUrl: 'https://github.com/zxaman/automail-autocaller',
+    // Still being built, but the repository is public and worth a look.
+    status: 'in development',
   },
 ];
