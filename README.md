@@ -77,7 +77,7 @@ Put your own files in `public/images/` and point the data files at them.
 | File | Used for |
 | --- | --- |
 | `images/aman-profile.jpg` | the big circular portrait |
-| `images/deco-coffee.jpg` | floating polaroid (left) |
+| `images/deco-campus.jpg` | floating polaroid (left, first in the collage) |
 | `images/deco-camera.jpg` | floating polaroid (right) |
 | `images/deco-street.jpg` | floating polaroid (bottom left) |
 | `images/project-*.jpg` | project thumbnails |
