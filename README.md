@@ -97,10 +97,12 @@ Put your own files in `public/images/` and point the data files at them.
 | `images/project-image3d.jpg` | Image → 3D Studio thumbnail |
 | `images/project-autocall.jpg` | AutoCall & AutoMail thumbnail |
 
-> **Note:** the portrait, the campus polaroid and the side-quests polaroid are
-> your real photos. The remaining decorative polaroid and the four project
-> thumbnails are still AI-generated stand-ins — swap in your own images before
-> sharing the URL. Polaroids display the complete photo at its natural shape.
+> **Note:** the portrait and all three decorative polaroids are real photos.
+> The four project thumbnails are still AI-generated stand-ins — swap in your
+> own images before sharing the URL. Polaroids display the complete photo at
+> its natural shape, so a portrait shot gives a tall print and a landscape one
+> a wide print; the mobile wall bottom-aligns the captions to keep the row
+> tidy.
 
 ---
 
