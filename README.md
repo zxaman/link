@@ -90,16 +90,17 @@ Put your own files in `public/images/` and point the data files at them.
 | --- | --- |
 | `images/aman-profile.jpg` | the big circular portrait |
 | `images/deco-campus.jpg` | floating polaroid (left, first in the collage) |
-| `images/deco-camera.jpg` | floating polaroid (right) |
+| `images/deco-sidequests.jpg` | floating polaroid (right, landscape) |
 | `images/deco-street.jpg` | floating polaroid (bottom left) |
 | `images/project-repolens.jpg` | RepoLens thumbnail |
 | `images/project-deadend.jpg` | Dead End thumbnail |
 | `images/project-image3d.jpg` | Image → 3D Studio thumbnail |
 | `images/project-autocall.jpg` | AutoCall & AutoMail thumbnail |
 
-> **Note:** `aman-profile.jpg` is your real portrait (cropped square for the
-> circular frame). The three decorative polaroids and the project thumbnails are
-> still AI-generated stand-ins — swap in your own photos before sharing the URL.
+> **Note:** the portrait, the campus polaroid and the side-quests polaroid are
+> your real photos. The remaining decorative polaroid and the four project
+> thumbnails are still AI-generated stand-ins — swap in your own images before
+> sharing the URL. Polaroids display the complete photo at its natural shape.
 
 ---
 

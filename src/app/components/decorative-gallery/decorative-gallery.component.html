@@ -17,8 +17,8 @@
         <img
           [src]="decoration.src"
           [alt]="decoration.alt"
-          width="420"
-          height="420"
+          [attr.width]="decoration.imageWidth"
+          [attr.height]="decoration.imageHeight"
           loading="lazy"
           decoding="async"
         />
